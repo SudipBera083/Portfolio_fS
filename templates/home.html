@@ -3,20 +3,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Sudip Bera | Portfolio</title>
+    <title>{{ profile.name }} | Portfolio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Google Fonts -->
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
-
-    <!-- Font Awesome -->
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Animate.css -->
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'portfolio/main.css' %}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 
     <style>
         body {
@@ -34,14 +28,19 @@
             color: white;
         }
 
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid #fff;
         }
 
-        header p {
-            font-size: 1.2rem;
-            margin: 0;
+        .social-links a {
+            margin: 0 0.5rem;
+            color: white;
+            font-size: 1
         }
 
         section {
@@ -143,8 +142,14 @@
 </head>
 <body>
     <header class="animate__animated animate__fadeInDown">
-        <h1>Sudip Bera</h1>
-        <p>Programmer Analyst | Backend Developer | Data Enthusiast</p>
+        <img src="{{ profiles.img.url }}" alt="{{ profiles.name }}" class="profile-img">
+        <h1>{{ profiles.name }}</h1>
+        <p>{{ profiles.bio }}</p>
+        <div class="social-links">
+            {% if profiles.linkedin %}<a href="{{ profiles.linkedin }}" target="_blank"><i class="fab fa-linkedin"></i></a>{% endif %}
+            {% if profiles.github %}<a href="{{ profiles.github }}" target="_blank"><i class="fab fa-github"></i></a>{% endif %}
+            {% if profiles.twitter %}<a href="{{ profiles.twitter }}" target="_blank"><i class="fab fa-twitter"></i></a>{% endif %}
+        </div>
     </header>
 
     <section class="fade-in">
@@ -212,7 +217,7 @@
     </section>
 
     <footer class="animate__animated animate__fadeInUp animate__delay-1s">
-        <p>Contact: sudip.bera@example.com</p>
+        <p>Contact: {{ profile.email }}{% if profile.phone %} | Phone: {{ profile.phone }}{% endif %}</p>
     </footer>
 </body>
-</html>
+</html>     

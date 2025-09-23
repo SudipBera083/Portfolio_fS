@@ -10,7 +10,7 @@ class Skill(models.Model):
 class Project(models.Model):
     title = models.CharField(max_length=100)
     description = models.TextField()
-    image = models.ImageField(upload_to='projects/')
+    image = models.ImageField(upload_to='media/projects/')
     link = models.URLField(blank=True)
 
     def __str__(self):
@@ -38,7 +38,7 @@ class Education(models.Model):
     
 # Create your models here.
 class Profile(models.Model):
-    img = models.ImageField(upload_to='profiles/')
+    img = models.ImageField(upload_to='media/profiles/')
     name = models.CharField(max_length=100)
     bio = models.TextField()
     email = models.EmailField()

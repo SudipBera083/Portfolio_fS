@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .models import Skill, Project, Experience, Education
+from .models import Skill, Project, Experience, Education, Profile
 from .forms import ContactForm
 from django.core.mail import send_mail
 from django.conf import settings
@@ -10,6 +10,7 @@ def home(request):
     experiences = Experience.objects.all()
     educations = Education.objects.all()
     contact_sent = False
+    profiles = Profile.objects.first()
 
     if request.method == 'POST':
         form = ContactForm(request.POST)
@@ -32,4 +33,5 @@ def home(request):
         'educations': educations,
         'form': form,
         'contact_sent': contact_sent,
+        "profiles": profiles,
     })
