@@ -8,7 +8,7 @@ from itertools import groupby
 from operator import attrgetter
 import requests
 # Make sure ordering is by company, then by start_date desc
-
+from datetime import datetime
 
 
 
@@ -43,9 +43,26 @@ def home(request):
         repos = response.json()
     else:
         repos = []
+    # Get filter parameters from request
+    selected_language = request.GET.get('language')
+    selected_year = request.GET.get('year')
 
+    # Apply filters
+    if selected_language:
+        repos = [repo for repo in repos if repo.get('language') == selected_language]
 
+    if selected_year:
+        repos = [
+            repo for repo in repos
+            if datetime.strptime(repo['updated_at'], "%Y-%m-%dT%H:%M:%SZ").year == int(selected_year)
+        ]
 
+    # Extract unique languages and years for filter dropdowns
+    languages = sorted(set(repo.get('language') for repo in repos if repo.get('language')))
+    years = sorted(set(datetime.strptime(repo['updated_at'], "%Y-%m-%dT%H:%M:%SZ").year for repo in repos))
+
+   
+    # print(languages)
     if request.method == 'POST':
         form = ContactForm(request.POST)
         if form.is_valid():
@@ -71,4 +88,8 @@ def home(request):
         "myworks": myworks,
         "companies": companies,
         'repos': repos,
+        'languages': languages,
+        'years': years,
+        'selected_language': selected_language,
+        'selected_year': selected_year,
     })

@@ -1802,6 +1802,17 @@
             margin-right: 10px;
             border: 2px solid var(--text-gradient-yellow);
         }
+
+        .project-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (max-width: 768px) {
+            .project-list {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -1947,108 +1958,8 @@
                     </section>
 
 
-                    <!-- skill -->
+
                     <section class="service">
-                        <!-- <h3 class="h3 service-title">What Skills I've</h3>
-
-                        <ul class="service-list">
-                            {% for skill in skills %}
-                            <li class="service-item">
-                                <div class="service-content-box">
-                                    <h4 class="h4 service-item-title">{{ skill.name }}</h4>
-
-                                    <div class="stars" style="--percent: {% widthratio skill.proficiency 5 100 %}%;"
-                                        aria-label="Proficiency {{ skill.proficiency }} out of 5">
-                                        <span class="stars-bg" aria-hidden="true">★★★★★</span>
-                                        <span class="stars-fg" aria-hidden="true">★★★★★</span>
-                                    </div>
-
-                                    
-                                </div>
-                            </li>
-                            {% endfor %}
-                        </ul>
-                    </section> -->
-
-
-
-                        <!-- <section class="testimonials">
-                        <h3 class="h3 testimonials-title">Testimonials</h3> -->
-
-                        <!-- <ul class="testimonials-list has-scrollbar">
-                            <li class="testimonials-item">
-                                <div class="content-card" data-testimonials-item>
-                                    <figure class="testimonials-avatar-box">
-                                        <img src="https://i.postimg.cc/zGDHfn3G/avatar-1.png" alt="avatar"
-                                            data-testimonials-avatar width="60">
-                                    </figure>
-
-                                    <h4 class="h4 testimonials-item-title" data-testimonials-title>Daniel Lewis</h4>
-
-                                    <div class="testimonials-text" data-testimonials-text>
-                                        <p>Richard was hired to create a corporate identity. It's modern, clean and with
-                                            a beautiful design that got a lot of praises from colleagues and visitors.
-                                            We were very pleased with the work done. He has a lot of experience and is
-                                            very concerned about the needs of client.</p>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="testimonials-item">
-                                <div class="content-card" data-testimonials-item>
-                                    <figure class="testimonials-avatar-box">
-                                        <img src="https://i.postimg.cc/DwY0yHtx/avatar-2.png" alt="avatar"
-                                            data-testimonials-avatar width="60">
-                                    </figure>
-
-                                    <h4 class="h4 testimonials-item-title" data-testimonials-title>Jessica Miller</h4>
-
-                                    <div class="testimonials-text" data-testimonials-text>
-                                        <p>Working with Richard has been an absolute pleasure. I was impressed with his
-                                            attention to detail, his web design skills and his professional approach to
-                                            our timelines and processes.</p>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="testimonials-item">
-                                <div class="content-card" data-testimonials-item>
-                                    <figure class="testimonials-avatar-box">
-                                        <img src="https://i.postimg.cc/fRFWhX9F/avatar-3.png" alt="avatar"
-                                            data-testimonials-avatar width="60">
-                                    </figure>
-
-                                    <h4 class="h4 testimonials-item-title" data-testimonials-title>Emily Evans</h4>
-
-                                    <div class="testimonials-text" data-testimonials-text>
-                                        <p>I couldn't be happier with the website that Richard created for us. His
-                                            attention to detail and creativity is unmatched. Our clients frequently
-                                            compliment the design, and it has significantly improved our brand image.
-                                        </p>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="testimonials-item">
-                                <div class="content-card" data-testimonials-item>
-                                    <figure class="testimonials-avatar-box">
-                                        <img src="https://i.postimg.cc/zXv1Xv81/avatar-4.png" alt="avatar"
-                                            data-testimonials-avatar width="60">
-                                    </figure>
-
-                                    <h4 class="h4 testimonials-item-title" data-testimonials-title>Henry Williams</h4>
-
-                                    <div class="testimonials-text" data-testimonials-text>
-                                        <p>I was overwhelmed with the thought of redesigning my online store, but
-                                            Richard made the process seamless. The site is not only visually appealing
-                                            but also optimized for conversions. I've seen a 50% increase in traffic
-                                            since the launch!</p>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul> -->
-                        <!-- </section> -->
-
                         <div class="modal-container " data-modal-container>
                             <div class="overlay " data-overlay></div>
 
@@ -2081,35 +1992,6 @@
                             </section>
                         </div>
 
-                        <!-- <section class="clients">
-                        <h3 class="h3 clients-title">Clients</h3>
-
-                        <ul class="clients-list has-scrollbar">
-                            <li class="clients-item">
-                                <a href="#"><img src="https://i.postimg.cc/YqfKyG66/logo-1-color.png" alt="logo"></a>
-                            </li>
-
-                            <li class="clients-item">
-                                <a href="#"><img src="https://i.postimg.cc/fWm6JtgG/logo-2-color.png" alt="logo"></a>
-                            </li>
-
-                            <li class="clients-item">
-                                <a href="#"><img src="https://i.postimg.cc/Bb07xpwd/logo-3-color.png" alt="logo"></a>
-                            </li>
-
-                            <li class="clients-item">
-                                <a href="#"><img src="https://i.postimg.cc/hv1yMmkh/logo-4-color.png" alt="logo"></a>
-                            </li>
-
-                            <li class="clients-item">
-                                <a href="#"><img src="https://i.postimg.cc/ry1P86Dc/logo-5-color.png" alt="logo"></a>
-                            </li>
-
-                            <li class="clients-item">
-                                <a href="#"><img src="https://i.postimg.cc/SsWDN8NV/logo-6-color.png" alt="logo"></a>
-                            </li>
-                        </ul>
-                    </section> -->
 
                 </article>
 
@@ -2194,20 +2076,37 @@
                     </section>
                 </article>
 
+
+                <!-- portfolio -->
                 <article class="portfolio " data-page="portfolio">
                     <header>
                         <h2 class="h2 article-title">Portfolio</h2>
                     </header>
 
-
-
                     <section class="projects">
                         <ul class="filter-list">
                             <li class="filter-item"><button class="active" data-filter-btn>All</button></li>
-                            <li class="filter-item"><button data-filter-btn>Web Design</button></li>
-                            <li class="filter-item"><button data-filter-btn>Applications</button></li>
-                            <li class="filter-item"><button data-filter-btn>Web Development</button></li>
+                            <!-- <li class="filter-item"><button data-filter-btn>Filter</button></li> -->
                         </ul>
+                        <form method="get" style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                            <select name="language">
+                                <option value="">All Languages</option>
+                                {% for lang in languages %}
+                                <option value="{{ lang }}" {% if lang == selected_language %}selected{% endif %}>{{ lang }}</option>
+                                {% endfor %}
+                            </select>
+
+                            <select name="year">
+                                <option value="">All Years</option>
+                                {% for year in years %}
+                                <option value="{{ year }}" {% if year|stringformat:"s" == selected_year %}selected{% endif %}>{{ year }}</option>
+                                {% endfor %}
+                            </select>
+
+                            <button type="submit" class="btn btn-warning">Apply</button>
+                        </form>
+
+
 
                         <div class="filter-select-box">
                             <button class="filter-select " data-select>
@@ -2220,120 +2119,43 @@
 
                             <ul class="select-list">
                                 <li class="select-item"><button data-select-item>All</button></li>
-                                <li class="select-item"><button data-select-item>Web Design</button></li>
-                                <li class="select-item"><button data-select-item>Applications</button></li>
-                                <li class="select-item"><button data-select-item>Web Development</button></li>
-                            </ul>
+                                </ul>
                         </div>
 
-
-                        <ul class="project-list">
+                        <ul class="project-list"
+                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
                             {% for repo in repos %}
-                            <li class="project-item active" data-filter-item data-category="web development">
-                                <a href="{{ repo }}" target="_blank">
-                <figure class=" project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
+                            <li class="project-item active" data-filter-item
+                                data-category="{{ repo.language|default:'Web Development' }}"
+                                style="background: black; border-radius: 12px; box-shadow: 0 4px 12px white; padding: 20px; transition: transform 0.3s;">
+                                <a href="{{ repo.html_url }}" target="_blank" style="text-decoration: none;">
+                     
+                                    <h3 class="project-title"
+                                        style="font-size: 1.2rem; font-weight: 600; text-transform: capitalize; color: orange;">
+                                        {{ repo.name }}
+                                    </h3>
+                                    <p class="project-description" style="font-size: 0.95rem; color: #555;">
+                                        {{ repo.description|default:"No description provided." }}</p>
+
+                                    <div class="project-meta"
+                                        style="margin-top: 10px; font-size: 0.85rem; color: #777;">
+                                        <span>🧠 Language: <strong>{{ repo.language|default:"N/A" }}</strong></span><br>
+                                        <span>⭐ Stars: {{ repo.stargazers_count }} | 🍴 Forks: {{
+                                            repo.forks_count}}</span><br>
+                                        <span>🕒 Updated: {{ repo.updated_at}}</span>
                                     </div>
-                                    {{ repo.owner.avatar_url }}
-                                    </figure>
-                                    <h3 class="project-title">{{ repo.name }}</h3>
-                                    <p class="project-category">{{ repo.language|default:"Web Development" }}</p>
                                 </a>
                             </li>
+                            {% empty %}
+                            <p>No repositories found.</p>
                             {% endfor %}
                         </ul>
 
-                        <!--<ul class="project-list">
-                            
-
-                           
-
-                            <li class="project-item active" data-filter-item data-category="web design">
-                                <a href="#">
-                                    <figure class="project-img">
-                                        <div class="project-item-icon-box">
-                                            <ion-icon name="eye-outline"></ion-icon>
-                                        </div>
-
-                                        <img src="https://i.postimg.cc/jSJVqYsq/project-3.jpg" alt="fundo"
-                                            loading="lazy">
-                                    </figure>
-
-                                    <h3 class="project-title">Fundo</h3>
-                                    <p class="project-category">Web Design</p>
-                                </a>
-                            </li>
-
-                            <li class="project-item active" data-filter-item data-category="applications">
-                                <a href="#">
-                                    <figure class="project-img">
-                                        <div class="project-item-icon-box">
-                                            <ion-icon name="eye-outline"></ion-icon>
-                                        </div>
-
-                                        <img src="https://i.postimg.cc/dtpXxNGb/project-4.png" alt="brawlhalla"
-                                            loading="lazy">
-                                    </figure>
-
-                                    <h3 class="project-title">Brawlhalla</h3>
-                                    <p class="project-category">Applications</p>
-                                </a>
-                            </li>
-
-                            <li class="project-item active" data-filter-item data-category="web design">
-                                <a href="#">
-                                    <figure class="project-img">
-                                        <div class="project-item-icon-box">
-                                            <ion-icon name="eye-outline"></ion-icon>
-                                        </div>
-
-                                        <img src="https://i.postimg.cc/43T0JKLw/project-5.png" alt="dsm."
-                                            loading="lazy">
-                                    </figure>
-
-                                    <h3 class="project-title">DSM.</h3>
-                                    <p class="project-category">Web Design</p>
-                                </a>
-                            </li>
-
-                            <li class="project-item active" data-filter-item data-category="web design">
-                                <a href="#">
-                                    <figure class="project-img">
-                                        <div class="project-item-icon-box">
-                                            <ion-icon name="eye-outline"></ion-icon>
-                                        </div>
-
-                                        <img src="https://i.postimg.cc/qR1DX1kZ/project-6.png" alt="metaspark"
-                                            loading="lazy">
-                                    </figure>
-
-                                    <h3 class="project-title">Metaspark</h3>
-                                    <p class="project-category">Web Design</p>
-                                </a>
-                            </li>
-
-                            
-
-                            <li class="project-item active" data-filter-item data-category="web development">
-                                <a href="#">
-                                    <figure class="project-img">
-                                        <div class="project-item-icon-box">
-                                            <ion-icon name="eye-outline"></ion-icon>
-                                        </div>
-
-                                        <img src="https://i.postimg.cc/7LxNsSQv/project-9.png" alt="arrival"
-                                            loading="lazy">
-                                    </figure>
-
-                                    <h3 class="project-title">Arrival</h3>
-                                    <p class="project-category">Web Development</p>
-                                </a>
-                            </li>
-                        </ul>
-                     </section> -->
                 </article>
 
+
+
+                <!-- blog -->
                 <article class="blog " data-page="blog">
                     <header>
                         <h2 class="h2 article-title">Blog</h2>
@@ -2387,6 +2209,8 @@
                                 </a>
                             </li>
 
+
+                            <!-- blog post 3 -->
                             <li class="blog-post-item">
                                 <a href="#">
                                     <figure class="blog-banner-box">
