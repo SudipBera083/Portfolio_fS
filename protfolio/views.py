@@ -26,7 +26,7 @@ def home(request):
     else:
         form = ContactForm()
 
-    return render(request, 'index.html', {
+    return render(request, 'bg.html', {
         'skills': skills,
         'projects': projects,
         'experiences': experiences,

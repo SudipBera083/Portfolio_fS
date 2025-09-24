@@ -41,6 +41,7 @@ class Profile(models.Model):
     img = models.ImageField(upload_to='profiles/')
     name = models.CharField(max_length=100)
     bio = models.TextField()
+    location = models.CharField(max_length=100, blank=True)
     email = models.EmailField()
     phone = models.CharField(max_length=15, blank=True)
     linkedin = models.URLField(blank=True)
