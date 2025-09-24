@@ -3,6 +3,14 @@ from .models import Skill, Project, Experience, Education, Profile, MyWork
 from .forms import ContactForm
 from django.core.mail import send_mail
 from django.conf import settings
+# views.py
+from itertools import groupby
+from operator import attrgetter
+import requests
+# Make sure ordering is by company, then by start_date desc
+
+
+
 
 def home(request):
     skills = Skill.objects.all()
@@ -12,6 +20,31 @@ def home(request):
     contact_sent = False
     profiles = Profile.objects.first()
     myworks = MyWork.objects.all()
+    qs = Experience.objects.all().order_by('company', '-start_date')
+
+    companies = []
+    for company_name, items_iter in groupby(qs, key=attrgetter('company')):
+        items = list(items_iter)
+        companies.append({
+            'company': company_name,
+            'url': next((getattr(x, 'company_url', None) for x in items if getattr(x, 'company_url', None)), None),
+            'experiences': items,
+            'company_img': next((getattr(x, 'company_img', None) for x in items if getattr(x, 'company_img', None)), None),
+        })
+
+
+
+    
+    github_username = "Sudipbera083"
+    url = f"https://api.github.com/users/{github_username}/repos"
+    response = requests.get(url)
+
+    if response.status_code == 200:
+        repos = response.json()
+    else:
+        repos = []
+
+
 
     if request.method == 'POST':
         form = ContactForm(request.POST)
@@ -36,4 +69,6 @@ def home(request):
         'contact_sent': contact_sent,
         "profiles": profiles,
         "myworks": myworks,
+        "companies": companies,
+        'repos': repos,
     })

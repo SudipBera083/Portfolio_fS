@@ -22,6 +22,8 @@ class Experience(models.Model):
     start_date = models.DateField()
     end_date = models.DateField(blank=True, null=True)
     description = models.TextField()
+    company_url = models.URLField(blank=True)
+    company_img  = models.ImageField(upload_to='company/', blank=True, null=True)
 
     def __str__(self):
         return f"{self.role} at {self.company}"
