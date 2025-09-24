@@ -16,7 +16,7 @@ This is a Django-based portfolio web application that dynamically displays your 
 
 ## 🖼️ Demo
 
-!media/Demo.png
+![Portfolio Screenshot](./media/demo.png)
 
 ---
 
